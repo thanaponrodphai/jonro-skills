@@ -39,3 +39,11 @@ What each loop taught, newest first. Each entry changed something in this repo o
 - Problems: workers past the context budget three times (limit was only text in the brief); design results matched the brief's list but not the mockup's layout; a popup in the old style passed because only the first screen was screenshotted; the head's own palette guesses were rejected twice before using online and owner-supplied references.
 - Changes: `token-watch.mjs` alarm (seen red, then fixed a false alarm on finished agents); head splits chunks; every interactive state screenshotted and compared with the mockup; appearance leftovers go to the owner; quiet test output; Anthropic cost guidance table in token-analyst.
 - Check next round: no worker over its limit; owner finds no mismatch the head did not report first.
+
+## 2026-12-13 - queue 012c-016 (photobooth redo, envelopes, jigsaw saves, listen together, slider)
+
+- Cost: 9 workers/fixers at 74-118k each; 7 of 9 hit the alarm (80k/100k). Worst: the first 012c worker spent 118k and produced only intent/spec/plan, because the brief asked for docs + logic + screens in one go and it read every mockup and the old page first.
+- Waste: "split before briefing" was applied as two parts (logic / UI) but each part still carried docs + tests + code + e2e + screenshots -> Change: brief the docs step (intent/spec/plan) as its own Sonnet chunk capped at ~50k when the round is new UI or realtime; code workers start from the plan only.
+- Waste: a fixer changed a button's aria-label and "fixed" the e2e helper so it matched every button by that label; it ran out of context before the rerun and reported it unverified. Head found it in one rerun -> Kept: head reruns the affected e2e itself before merge (cheap, caught it).
+- Waste: close-round was blocked for hours by the owner's own `next start` on :3000 -> Change: the head checks the port before the queue starts and asks once up front.
+- Kept: head decided design questions after the owner said they would give feedback by use; review found real issues every round (resume wiping a game, shuffle divergence, stale invites).
