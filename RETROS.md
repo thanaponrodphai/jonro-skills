@@ -47,3 +47,9 @@ What each loop taught, newest first. Each entry changed something in this repo o
 - Waste: a fixer changed a button's aria-label and "fixed" the e2e helper so it matched every button by that label; it ran out of context before the rerun and reported it unverified. Head found it in one rerun -> Kept: head reruns the affected e2e itself before merge (cheap, caught it).
 - Waste: close-round was blocked for hours by the owner's own `next start` on :3000 -> Change: the head checks the port before the queue starts and asks once up front.
 - Kept: head decided design questions after the owner said they would give feedback by use; review found real issues every round (resume wiping a game, shuffle divergence, stale invites).
+
+## 2026-12-13 - owner score 10/100: photobooth 012c redo ignored the approved mockup
+
+- What the owner saw: only the palette changed. Entry lost the mockup's tagline, headline and vector illustration and got an invented steps box. Site-default back button and music player stayed. Hand-drawn, same-shape frames with the site name printed on each. No multi-shot strips. The picker scrolled the whole page (no fixed panel, search or categories).
+- Root cause: briefs described the mockup in adjectives ("Kanit 800, thick outlines") instead of "port this HTML". The head looked at 3 screenshots without the mockup beside them. The head cut multi-shot on its own, reading "owner gives feedback by use" as licence to leave the approved design.
+- Changes: (1) Design gate step 4 - the code brief says to port the chosen mockup's markup, copy and illustrations screen by screen, and lists every mockup element as a checklist the worker ticks. (2) Before reporting, the head puts each mockup screen and its screenshot side by side, every screen, and lists the differences. (3) Nothing the mockup shows is cut without asking the owner, whatever hand-over is in place. (4) Prefer free online assets (frames, templates) over hand-made ones.
