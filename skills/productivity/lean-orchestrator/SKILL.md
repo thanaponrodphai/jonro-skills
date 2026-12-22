@@ -17,7 +17,7 @@ This skill runs the process; other skills do the craft. Name them in the brief (
 | Intent - rewriting something old | `legacy-rewrite` |
 | Spec | `spec-driven-development` |
 | Design gate - new screen, new look, colours, frames | `ui-skills-root`, `frontend-ui-engineering`, `baseline-ui`, `fixing-accessibility` + web search for real references (see "Design gate") |
-| Plan | `planning-and-task-breakdown`, `anthropic-skills:ponytail` (simplest thing that works) |
+| Plan | `planning-and-task-breakdown`, `anthropic-skills:ponytail` (simplest thing that works), `engineering-principles` |
 | Code + test | `test-driven-development`, `incremental-implementation`, `source-driven-development` / context7 (current docs), `frontend-design` (new UI only, not a faithful port) |
 | Stuck / failing | `debugging-and-error-recovery`, `buddhist-method` |
 | Retro | `loop-retro`, `token-analyst` (real numbers from the logs) |
