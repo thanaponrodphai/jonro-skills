@@ -58,3 +58,8 @@ What each loop taught, newest first. Each entry changed something in this repo o
 
 - Problem: the owner saw a queue with chunks ready, but the head only discussed and asked questions while workers sat idle; no progress for several replies.
 - Change: lean-orchestrator now has a "Keep workers busy" rule after the Loop list - after every owner message, dispatch every chunk that does not depend on a pending answer (in parallel when files differ), decide without asking when no rule or open decision is hit, and batch real questions at the end of the reply.
+
+## 2026-12-23 - head took over work already given to a team
+- What happened: OneBackup plan 006 Part A (import from S3) was assigned to the team. The head asked the owner "006 part A - do it now?" with the line "Part A: ทีมเดียวกัน", which did not say the work was the team's. The owner answered "same as Veeam -> do it"; the head dispatched workers; the owner committed and pushed before noticing.
+- Cause: the question named the work, not its owner; a generic "go" was read as approval to take someone else's ticket.
+- Change: lean-orchestrator "Name the assignee before asking 'do it now?'" - work given to someone else is not frontier; a take-over question must name the current owner; a go without that is not approval. docs/overview.html known-problems row added.
