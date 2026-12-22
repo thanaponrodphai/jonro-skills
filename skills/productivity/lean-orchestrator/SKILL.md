@@ -86,6 +86,21 @@ Passing tests, verify and review says nothing about whether a screen looks good 
 - The project's rules file (`AGENTS.md` / `CLAUDE.md`) points to it, so any new session can pick up from it.
 - Every 2-3 chunks, or when the context is large: tell the user to `/clear` and say "continue". Nothing is lost - it is all in git and the state file.
 
+## Big work: map + tickets
+
+Work too big for one worker run (a feature area, a multi-step effort) is charted as a **map** and **tickets**, kept as local markdown (never a remote tracker unless the owner says so). The structure comes from Matt Pocock's `wayfinder`, blended here with the head/worker loop: the map is the head's memory, a ticket is a worker's brief, the state file is the queue.
+
+- **Map** (`design/<effort>/MAP.md`, one per effort): Destination (what "done" looks like, 1-2 lines), Notes (domain, rules, skills to consult), Open questions (decisions the owner must make; batch them), Decisions so far (one line per closed ticket, linking it - the map is an index, a decision lives only in its ticket), Not yet specified (fog: coming but not sharp enough to ticket; graduate it as answers arrive), Out of scope (ruled out, with why).
+- **Ticket** (`design/<effort>/tickets/<name>.md`), one chunk sized for one worker run under the token cap. Front matter: `type` (`decision` = owner or research answers a question; `build` = a worker changes code; `check` = owner builds/tests), `status` (open | closed), `blocked-by` (ticket names), `assignee` (empty = free; set it before work starts). Body:
+  - **Goal** - 1-3 lines, and what is not in scope.
+  - **Files** - exact paths and line ranges (the head finds them first; workers do not explore).
+  - **Principle** - the `engineering-principles` rule that applies: *Fix Root Causes* for a bug, *Attack the Premise* before a big feature or after two failed fixes, *Laziness* for sizing, *Model the Domain* for branchy state, *Boundary Discipline* for input/validation work.
+  - **Acceptance** - checkable lines (what must be true, what the owner will build and try). The reviewer checks the diff against these lines, not against taste.
+  - **Result** - filled when closed: what changed, what is untested.
+- **Frontier** = open, unblocked, unassigned tickets. The head dispatches frontier tickets (see "Keep workers busy"); the worker's brief is the ticket path plus the usual brief lines. Decision tickets go to the owner as a short batched question, never answered by the head on the owner's behalf.
+- **STATE queue** points to tickets by name with their status, so a fresh session resumes from the state file, then the map, then the one ticket. Closing a ticket = write Result, set `closed`, add one line to the map's Decisions so far, move any fog that is now sharp into new tickets.
+- Small work (fits one brief) needs no map or ticket; a queue line is enough.
+
 ## The development loop (default)
 
 Every chunk goes round the AI-native SDLC loop. Use the project's own sequence if its rules file defines one; otherwise this is the default, one commit per step:
@@ -129,6 +144,10 @@ A new check must be seen failing once before it is trusted. Never claim more tha
 9. **End of queue:** one report to the owner with the end-checklist and how to verify.
 
 **Keep workers busy.** After every owner message, scan the queue for chunks that do not depend on the owner's pending answer or test result, and dispatch them to workers at once (in parallel when they touch different files). If the head judges a chunk can be done without hitting a rule or an open decision, it dispatches it without asking. Ask the owner only about real decisions, batched at the end of a reply. Chat that produces no progress while workers sit idle is waste.
+
+## When the last worker finishes
+
+When no worker or reviewer is running any more, the head posts a summary to the owner without being asked: per chunk what changed (ticket name, 1-2 lines), what to build and test (commands, rows to try), review findings and what was fixed, what is left (open tickets, open owner questions, blocked items). A short table, not paragraphs. Then dispatch anything on the frontier that is still free.
 
 ## Always ask the owner first
 

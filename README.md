@@ -45,7 +45,7 @@ scripts/          link-skills.sh / link-skills.ps1
 ## Reference
 
 ### productivity
-- **[lean-orchestrator](skills/productivity/lean-orchestrator/SKILL.md)** - the hub. Roles by model, state in a file, the development loop and inverted trust pyramid, which skill each step hands work to.
+- **[lean-orchestrator](skills/productivity/lean-orchestrator/SKILL.md)** - the hub. Roles by model, state in a file, map + tickets for big work (from wayfinder), summary when workers finish, the development loop and inverted trust pyramid, which skill each step hands work to.
 - **[loop-retro](skills/productivity/loop-retro/SKILL.md)** - after each loop: where tokens and time went, the 1-3 biggest wastes, a concrete change to a check, brief or skill, recorded in RETROS.md.
 - **[engineering-principles](skills/productivity/engineering-principles/SKILL.md)** - five working principles (fix root causes, laziest change, model the domain, attack the premise, boundary discipline), distilled from poteto-mode.
 - **[token-analyst](skills/productivity/token-analyst/SKILL.md)** - real token numbers from Claude Code session logs (head + every subagent) via `token-report.mjs`, tied to outcomes (accepted / rework / rejected); per-project ledger plus general lessons fed back into the skills.
