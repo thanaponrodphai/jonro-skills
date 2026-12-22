@@ -91,15 +91,18 @@ Passing tests, verify and review says nothing about whether a screen looks good 
 Work too big for one worker run (a feature area, a multi-step effort) is charted as a **map** and **tickets**, kept as local markdown (never a remote tracker unless the owner says so). The structure comes from Matt Pocock's `wayfinder`, blended here with the head/worker loop: the map is the head's memory, a ticket is a worker's brief, the state file is the queue.
 
 - **Map** (`design/<effort>/MAP.md`, one per effort): Destination (what "done" looks like, 1-2 lines), Notes (domain, rules, skills to consult), Open questions (decisions the owner must make; batch them), Decisions so far (one line per closed ticket, linking it - the map is an index, a decision lives only in its ticket), Not yet specified (fog: coming but not sharp enough to ticket; graduate it as answers arrive), Out of scope (ruled out, with why).
-- **Ticket** (`design/<effort>/tickets/<name>.md`), one chunk sized for one worker run under the token cap. Front matter: `type` (`decision` = owner or research answers a question; `build` = a worker changes code; `check` = owner builds/tests), `status` (open | closed), `blocked-by` (ticket names), `assignee` (empty = free; set it before work starts). Body:
+- **Ticket** (`design/<effort>/tickets/<name>.md`), one chunk sized for one worker run under the token cap. Front matter: `type` (`decision` = owner or research answers a question; `build` = a worker changes code; `check` = owner builds/tests), `status` (open | closed), `blocked-by` (ticket names), `assignee` (empty = free; set it before work starts), `priority` (see below). Body:
   - **Goal** - 1-3 lines, and what is not in scope.
   - **Files** - exact paths and line ranges (the head finds them first; workers do not explore).
   - **Principle** - the `engineering-principles` rule that applies: *Fix Root Causes* for a bug, *Attack the Premise* before a big feature or after two failed fixes, *Laziness* for sizing, *Model the Domain* for branchy state, *Boundary Discipline* for input/validation work.
   - **Acceptance** - checkable lines (what must be true, what the owner will build and try). The reviewer checks the diff against these lines, not against taste.
   - **Result** - filled when closed: what changed, what is untested.
+  - **Log** - append-only history, one entry per attempt: date, who (worker / reviewer / owner), what was tried, root cause, fix, files touched, review findings, test result. Never rewrite old entries.
+- **Priority** (`priority: low | medium | high | critical`): `critical` = data loss, security hole or broken backups/restores, do first; `high` = wrong result or blocks the owner; `medium` = should be fixed this round; `low` = polish. The head orders the frontier by priority first, then by blocked-by (a ticket that unblocks others goes earlier within its level).
+- **Tickets are the project's history.** Closed tickets are never deleted. Before starting a bug, the head greps the tickets folder for the symptom or error text ("seen this before?") and, if found, links the old ticket in the new one's Goal and tells the worker to read its Log. The worker updates its own ticket's Log and Result at the end of its run (the brief gives the ticket path); the reviewer appends its findings to the same Log.
 - **Frontier** = open, unblocked, unassigned tickets. The head dispatches frontier tickets (see "Keep workers busy"); the worker's brief is the ticket path plus the usual brief lines. Decision tickets go to the owner as a short batched question, never answered by the head on the owner's behalf.
 - **STATE queue** points to tickets by name with their status, so a fresh session resumes from the state file, then the map, then the one ticket. Closing a ticket = write Result, set `closed`, add one line to the map's Decisions so far, move any fog that is now sharp into new tickets.
-- Small work (fits one brief) needs no map or ticket; a queue line is enough.
+- Small work needs no map. When the project has a tickets folder, every chunk still gets a ticket, however small (a short one: Goal, Files, Result, Log), so the history is complete; a queue line alone is enough only when the project has no tickets folder.
 
 ## The development loop (default)
 
@@ -158,3 +161,7 @@ Deleting or changing real data, pushing, rewriting git history, anything that wa
 ## When not to use
 
 Small tasks: briefing a cold agent costs more than doing it. Delegate only chunks big enough to brief in a few lines.
+
+## Maintaining this repo
+
+Whenever a skill in the jonro-skills repo changes, update `docs/overview.html` in the same commit.

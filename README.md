@@ -42,6 +42,10 @@ RETROS.md         what each loop changed in these skills
 scripts/          link-skills.sh / link-skills.ps1
 ```
 
+## Rule for changes
+
+Whenever a skill in this repo changes, update [docs/overview.html](docs/overview.html) (what the skills do, how the pieces fit, known problems, last-updated date) in the same commit.
+
 ## Reference
 
 ### productivity
