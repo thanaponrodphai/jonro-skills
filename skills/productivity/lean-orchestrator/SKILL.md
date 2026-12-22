@@ -128,6 +128,8 @@ A new check must be seen failing once before it is trusted. Never claim more tha
 8. **Fresh context:** every 2-3 chunks, or once the head has read a lot, tell the owner to `/clear` and say "continue".
 9. **End of queue:** one report to the owner with the end-checklist and how to verify.
 
+**Keep workers busy.** After every owner message, scan the queue for chunks that do not depend on the owner's pending answer or test result, and dispatch them to workers at once (in parallel when they touch different files). If the head judges a chunk can be done without hitting a rule or an open decision, it dispatches it without asking. Ask the owner only about real decisions, batched at the end of a reply. Chat that produces no progress while workers sit idle is waste.
+
 ## Always ask the owner first
 
 Deleting or changing real data, pushing, rewriting git history, anything that was refused permission (say what was refused - never work around it). An advance hand-over ("continue and I'll check at the end") covers the loop, not these.
