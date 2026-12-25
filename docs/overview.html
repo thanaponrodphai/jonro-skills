@@ -33,6 +33,7 @@
 <tr><td><code>lean-orchestrator</code></td><td>Hub หลัก: roles ตามโมเดล, state ในไฟล์, map + tickets, priority, Keep workers busy, สรุปเมื่อ worker จบ, development loop</td><td>พูดว่า "continue", "ทำต่อ", "next round", ขอลด token, หรือส่งคิวงานมาให้ทำเอง</td></tr>
 <tr><td><code>loop-retro</code></td><td>Retro สั้น ๆ หลังจบ chunk/รอบ: token และเวลาไปไหน, ของเสีย 1-3 อันดับแรก, แก้ skill/brief/check แล้วบันทึกใน RETROS.md</td><td>จบทุก loop, เจอของเสียซ้ำ, ถามว่าทำไมแพง, <code>/loop-retro</code></td></tr>
 <tr><td><code>engineering-principles</code></td><td>5 หลัก: Fix Root Causes, Laziness, Model the Domain, Attack the Premise, Boundary Discipline (กลั่นจาก poteto-mode)</td><td>วางแผน เขียน หรือแก้โค้ด; ticket ระบุหลักที่ใช้</td></tr>
+<tr><td><code>buddhist-lean</code></td><td>วินัยการทำงานแบบสั้น ใช้ buddhist-method เป็นแกน แล้วเพิ่มขีดจำกัดเรื่อง token ในแต่ละหลัก และมัตตัญญุตา (รู้จักพอดี)</td><td>อ้างข้อเท็จจริง, debug, ถูกแย้ง, งานยาว, ลองซ้ำแล้วไม่ดีขึ้น</td></tr>
 <tr><td><code>token-analyst</code></td><td>วัด token จริงจาก session logs (head + ทุก subagent) ด้วย <code>token-report.mjs</code>, ผูกกับผลงาน (accepted / rework / rejected), alarm <code>token-watch.mjs</code></td><td>หลังทุก round, ถามว่า token หมดไปกับอะไร, session แพงผิดปกติ</td></tr>
 <tr><td><code>round-review</code></td><td>Review แบบ read-only ของ chunk ที่เสร็จ โดย agent ที่ไม่ได้เขียน: 3 รอบ (bugs, security, spec), จัดอันดับความรุนแรง, บอกว่ายืนยันแต่ละข้อยังไง</td><td>ก่อน merge, ถึงขั้น review ของ lean-orchestrator, <code>/round-review</code></td></tr>
 <tr><td><code>secure-code</code></td><td>กฎความปลอดภัยตาม OWASP Top 10 (2025) ทั้งตอนเขียนและตอน review และการกันข้อมูลส่วนตัว รวมถึงชื่อโปรเจกต์ ทีม และคน</td><td>เขียนหรือแก้ API, query, login, upload, script; ขอเช็ค security; ก่อนเผยแพร่อะไรก็ตาม</td></tr>
@@ -78,6 +79,7 @@
 <tr class="open"><td>เทียบกับโปรแกรมอ้างอิงจากข้อความในคู่มืออย่างเดียว ทำให้สรุปผิด 2 ครั้ง (2026-12-25)</td><td>Design gate: ต้องดูภาพหน้าจอจริงก่อนวาดหรือบอกว่าต่าง และบอกว่าอ้างจากภาพไหน</td><td>ยังเฝ้าดู</td></tr>
 <tr class="open"><td>ชื่อโปรเจกต์หลุดใน repo public ทั้งที่มีกฎห้ามเขียนไว้ (2026-12-25)</td><td><code>scripts/check-repo.mjs</code> ตรวจทุก commit ทั้งไฟล์และข้อความ commit; รายชื่อที่ห้ามเก็บในเครื่องเท่านั้น</td><td>ยังเฝ้าดู</td></tr>
 <tr class="open"><td>ผู้ใช้ไม่รู้ว่าต้องเรียก skill ไหนก่อน (2026-12-25)</td><td>เพิ่ม <code>jonro</code> เป็นคำสั่งเดียว</td><td>ยังไม่ได้ลองกับผู้ใช้จริง</td></tr>
+<tr class="open"><td><code>buddhist-lean</code> ยังไม่ได้วัดว่าลด token ได้จริง (2026-12-25)</td><td>เทียบ ledger 3 รอบก่อนและหลังใช้</td><td>รอวัด</td></tr>
 <tr><td>Hook "check before stop" พ่น error ซ้ำเข้า context ของ head</td><td>marker <code>.worker-active</code>, templates/rules-snippet.md</td><td>แก้แล้ว (ขึ้นกับโปรเจกต์ที่ตั้ง hook)</td></tr>
 <tr><td>Reviewer ใช้ rules เก่า, rewrite ทำฟีเจอร์หาย, fixer เกิน scope</td><td>round-review อ่าน rules จากดิสก์, legacy-rewrite, "Fixer scope"</td><td>แก้แล้ว</td></tr>
 </table>
@@ -98,6 +100,6 @@
 </table>
 
 <h2>6. License</h2>
-<p>MIT ดู <code>LICENSE</code>. ส่วนที่ดัดแปลงจาก mattpocock/skills และ pstack (MIT ทั้งคู่) อยู่ใน <code>THIRD-PARTY-NOTICES.md</code></p>
+<p>MIT ดู <code>LICENSE</code>. ส่วนที่ดัดแปลงจาก mattpocock/skills, pstack และ nai0om/buddhist-method (MIT ทั้งหมด) อยู่ใน <code>THIRD-PARTY-NOTICES.md</code></p>
 </body>
 </html>

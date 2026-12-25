@@ -28,6 +28,7 @@ Load each skill when its step starts, not all at once.
    - Bigger: `lean-orchestrator` runs it with workers.
    - Rewriting or porting old code: `legacy-rewrite` first, for the checklist.
 3. **Do the work** with `engineering-principles`. Code that takes input, checks who someone is, touches data, files, commands or the network: also `secure-code`, named in the worker's brief.
+   Stuck, or two tries failed: `buddhist-lean`.
 4. **Security pass.** `secure-code` as a checklist over the diff. Skip only when the diff has no code.
 5. **Review.** `round-review` by a fresh agent for risky or large diffs; small ones, re-read the diff with its three passes. Fix, then check the fix.
 6. **Close.** Update the state file, then `loop-retro` (it calls `token-analyst`). Tiny chunks: retro every few chunks.

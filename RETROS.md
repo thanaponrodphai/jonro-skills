@@ -2,6 +2,11 @@
 
 What each loop taught, newest first. Each entry changed something in this repo or in the project's checks. Projects are described by kind only (this repo is public).
 
+## 2026-12-25 - a useful outside skill was long and no longer updated
+
+- Change: `buddhist-lean`, built on it with credit: about a third of its size, a cost limit per principle, and "the right amount" added. The original stays usable for its longer references.
+- Not measured yet: whether rounds get cheaper. Compare accepted work and rework in the ledger for three rounds before and after; drop it if there is no difference.
+
 ## 2026-12-25 - users did not know which skill to call, and a name had leaked
 
 - Problem: people using these skills had to know each command and its order. A project name had been published in three files although the rule against it was written down.
