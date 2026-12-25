@@ -19,7 +19,7 @@ You did not write this code. Your job is to find what will hurt the owner, not t
 1. Scope: `git diff <base>...<branch>`, plus the chunk's intent/spec/plan.
 2. If the chunk rewrites old code, open the old version and compare behaviour line by line where it matters.
 3. **Pass 1 - bugs:** wrong results, races, stale state, effects after unmount, error paths, timers, edge inputs, phone layout.
-4. **Pass 2 - security and data:** auth on every new route, input validation, paths escaping their root, deletes and overwrites of real data, secrets, unbounded growth. Worst outcome first: anything that loses irreplaceable data.
+4. **Pass 2 - security and data:** use the `secure-code` skill's checklist for every category the diff touches: auth on every new route, input validation, paths escaping their root, deletes and overwrites of real data, secrets, unbounded growth. Worst outcome first: anything that loses irreplaceable data.
 5. **Pass 3 - spec:** every acceptance criterion has a test; every behaviour change from the old version appears in the spec's "differs from before" table; claims in docs match the code.
 6. Look at the screenshots the chunk produced, if any.
 

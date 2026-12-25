@@ -29,11 +29,13 @@
 <h2>1. แต่ละ skill ทำอะไร</h2>
 <table>
 <tr><th>Skill</th><th>ใช้ทำอะไร</th><th>trigger เมื่อ</th></tr>
+<tr><td><code>jonro</code></td><td><b>เริ่มที่นี่</b> คำสั่งเดียวที่ดูว่างานอยู่ตรงไหน แล้วเรียก skill อื่นให้เองทุกขั้น: วางแผน, ทำ, ตรวจความปลอดภัย, review, retro</td><td><code>/jonro</code>, <code>/jonro &lt;งานที่อยากได้&gt;</code>, <code>/jonro status</code>, <code>/jonro review</code>, <code>/jonro retro</code></td></tr>
 <tr><td><code>lean-orchestrator</code></td><td>Hub หลัก: roles ตามโมเดล, state ในไฟล์, map + tickets, priority, Keep workers busy, สรุปเมื่อ worker จบ, development loop</td><td>พูดว่า "continue", "ทำต่อ", "next round", ขอลด token, หรือส่งคิวงานมาให้ทำเอง</td></tr>
 <tr><td><code>loop-retro</code></td><td>Retro สั้น ๆ หลังจบ chunk/รอบ: token และเวลาไปไหน, ของเสีย 1-3 อันดับแรก, แก้ skill/brief/check แล้วบันทึกใน RETROS.md</td><td>จบทุก loop, เจอของเสียซ้ำ, ถามว่าทำไมแพง, <code>/loop-retro</code></td></tr>
 <tr><td><code>engineering-principles</code></td><td>5 หลัก: Fix Root Causes, Laziness, Model the Domain, Attack the Premise, Boundary Discipline (กลั่นจาก poteto-mode)</td><td>วางแผน เขียน หรือแก้โค้ด; ticket ระบุหลักที่ใช้</td></tr>
 <tr><td><code>token-analyst</code></td><td>วัด token จริงจาก session logs (head + ทุก subagent) ด้วย <code>token-report.mjs</code>, ผูกกับผลงาน (accepted / rework / rejected), alarm <code>token-watch.mjs</code></td><td>หลังทุก round, ถามว่า token หมดไปกับอะไร, session แพงผิดปกติ</td></tr>
 <tr><td><code>round-review</code></td><td>Review แบบ read-only ของ chunk ที่เสร็จ โดย agent ที่ไม่ได้เขียน: 3 รอบ (bugs, security, spec), จัดอันดับความรุนแรง, บอกว่ายืนยันแต่ละข้อยังไง</td><td>ก่อน merge, ถึงขั้น review ของ lean-orchestrator, <code>/round-review</code></td></tr>
+<tr><td><code>secure-code</code></td><td>กฎความปลอดภัยตาม OWASP Top 10 (2025) ทั้งตอนเขียนและตอน review และการกันข้อมูลส่วนตัว รวมถึงชื่อโปรเจกต์ ทีม และคน</td><td>เขียนหรือแก้ API, query, login, upload, script; ขอเช็ค security; ก่อนเผยแพร่อะไรก็ตาม</td></tr>
 <tr><td><code>legacy-rewrite</code></td><td>เขียนของเก่าใหม่โดยไม่ทำฟีเจอร์หาย: checklist จากโค้ดเก่าก่อน, ตาราง "differs from before", ข้อมูลเก่ายังอ่านได้</td><td>port / migrate / rewrite หน้าหรือโมดูลเก่า, หรือมีรายงานว่า rewrite ทำของหาย</td></tr>
 </table>
 
@@ -74,6 +76,8 @@
 <tr class="open"><td>ticket/priority/Log เป็นระบบใหม่ (2026-12-23) - ยังไม่เคยใช้จริงครบรอบ</td><td>เพิ่มใน lean-orchestrator</td><td>ใช้จริง 1 รอบ (23 ธ.ค.): worker เขียน Log เองได้; reviewer อ่านอย่างเดียวเขียนไม่ได้ จึงให้ head เขียนแทน (แก้กฎแล้ว); ดูอีก 2 รอบ</td></tr>
 <tr class="open"><td>Head ถาม "ทำเลยไหม" กับงานที่ยกให้คนอื่นแล้ว โดยไม่บอกว่าเป็นของใคร (งานของทีมอื่น, 2026-12-23) - ทำซ้อนและ push ไปแล้ว</td><td>กฎ "Name the assignee before asking" ใน lean-orchestrator: งานของคนอื่นไม่ใช่ frontier, ถามต้องบอกเจ้าของงาน, "ทำเลย" ที่ไม่ได้ระบุเจ้าของไม่นับเป็นอนุมัติ</td><td>ยังเฝ้าดู</td></tr>
 <tr class="open"><td>เทียบกับโปรแกรมอ้างอิงจากข้อความในคู่มืออย่างเดียว ทำให้สรุปผิด 2 ครั้ง (2026-12-25)</td><td>Design gate: ต้องดูภาพหน้าจอจริงก่อนวาดหรือบอกว่าต่าง และบอกว่าอ้างจากภาพไหน</td><td>ยังเฝ้าดู</td></tr>
+<tr class="open"><td>ชื่อโปรเจกต์หลุดใน repo public ทั้งที่มีกฎห้ามเขียนไว้ (2026-12-25)</td><td><code>scripts/check-repo.mjs</code> ตรวจทุก commit ทั้งไฟล์และข้อความ commit; รายชื่อที่ห้ามเก็บในเครื่องเท่านั้น</td><td>ยังเฝ้าดู</td></tr>
+<tr class="open"><td>ผู้ใช้ไม่รู้ว่าต้องเรียก skill ไหนก่อน (2026-12-25)</td><td>เพิ่ม <code>jonro</code> เป็นคำสั่งเดียว</td><td>ยังไม่ได้ลองกับผู้ใช้จริง</td></tr>
 <tr><td>Hook "check before stop" พ่น error ซ้ำเข้า context ของ head</td><td>marker <code>.worker-active</code>, templates/rules-snippet.md</td><td>แก้แล้ว (ขึ้นกับโปรเจกต์ที่ตั้ง hook)</td></tr>
 <tr><td>Reviewer ใช้ rules เก่า, rewrite ทำฟีเจอร์หาย, fixer เกิน scope</td><td>round-review อ่าน rules จากดิสก์, legacy-rewrite, "Fixer scope"</td><td>แก้แล้ว</td></tr>
 </table>
@@ -81,7 +85,7 @@
 <h2>4. เริ่มใช้งาน</h2>
 <ol>
 <li>ติดตั้ง: <code>npx skills add thanaponrodphai/jonro-skills</code> หรือ clone แล้วรัน <code>scripts/link-skills</code></li>
-<li>เปิด Claude Code ในโปรเจกต์ แล้วพูด "ทำต่อ" - ถ้ายังไม่มี STATE.md จะคัดลอกจาก <code>templates/</code></li>
+<li>เปิด Claude Code ในโปรเจกต์ แล้วพิมพ์ <code>/jonro</code> (ถ้าติดตั้งเป็น plugin ใช้ <code>/jonro-skills:jonro</code>) - ถ้ายังไม่มี STATE.md จะคัดลอกจาก <code>templates/</code></li>
 <li>งานใหญ่: head ทำ MAP + tickets (ใส่ priority); งานเล็ก: ticket สั้น ๆ</li>
 </ol>
 
@@ -91,7 +95,6 @@
 <tr><td>แยก <code>lean-orchestrator</code> เป็นไฟล์หลักสั้น ๆ กับไฟล์อ้างอิง (map/tickets, design gate, token budget)</td><td>ไฟล์เดียวยาวราว 20 KB และถูกโหลดทั้งไฟล์ทุกครั้งที่เรียกใช้ แม้ใช้แค่บางส่วน</td></tr>
 <tr><td>เพิ่มโหมด "owner builds and commits" ใน skill และ templates</td><td>loop ปัจจุบันให้ worker รันเทสและ commit เอง โปรเจกต์ที่ห้ามต้องเขียนกฎทับเองทุกครั้ง</td></tr>
 <tr><td>ปรับเพดานของ reviewer ตามขนาดงาน</td><td>skill ให้ 100k แต่บางโปรเจกต์กำหนด 30k และรอบล่าสุดใช้จริงราว 76k</td></tr>
-<tr><td>script ตรวจว่า plugin.json, README และ overview มี skill ครบทุกตัว</td><td>รอบนี้ plugin.json ขาดไป 2 ตัวโดยไม่มีใครเห็น</td></tr>
 </table>
 
 <h2>6. License</h2>

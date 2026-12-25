@@ -2,6 +2,12 @@
 
 What each loop taught, newest first. Each entry changed something in this repo or in the project's checks. Projects are described by kind only (this repo is public).
 
+## 2026-12-25 - users did not know which skill to call, and a name had leaked
+
+- Problem: people using these skills had to know each command and its order. A project name had been published in three files although the rule against it was written down.
+- Change: `jonro`, one command that runs the loop; `secure-code`, OWASP Top 10 plus private data, used by the review; `scripts/check-repo.mjs` on every commit, because a written rule alone did not hold.
+- Check next round: a user gets through a chunk with `/jonro` only; no private name reaches a commit.
+
 ## 2026-12-25 - matching a reference product from help-page text
 
 - Problem: twice in two days the head compared the app with a reference product from help-page text only: a mockup with the wrong step names and buttons, then a claim that a tree node had another name. The owner's screenshot disproved both.

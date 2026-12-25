@@ -53,6 +53,6 @@ Append to `RETROS.md` in the skills repo (newest first), at most ~10 lines:
 - Kept: <what worked and should stay>
 ```
 
-**The skills repo may be public: never write project names, paths, people, or anything private in it.** Describe projects by kind ("a Next.js site with irreplaceable media").
+**The skills repo may be public: never write project names, paths, people, or anything private in it.** Describe projects by kind ("a Next.js site with irreplaceable media"). This holds for every file and commit message there, not only the retro. Never bypass its commit check (`scripts/check-repo.mjs`); a new project's names go into `~/.claude/private-names.txt` first.
 
 Commit the skill changes with the record and push (the owner has allowed pushing this repo). Project-side changes (checks, rules) follow that project's own commit rules.

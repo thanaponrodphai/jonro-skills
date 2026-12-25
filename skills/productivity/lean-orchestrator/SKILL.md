@@ -21,7 +21,7 @@ This skill runs the process; other skills do the craft. Name them in the brief (
 | Code + test | `test-driven-development`, `incremental-implementation`, `source-driven-development` / context7 (current docs), `frontend-design` (new UI only, not a faithful port) |
 | Stuck / failing | `debugging-and-error-recovery`, `buddhist-method` |
 | Retro | `loop-retro`, `token-analyst` (real numbers from the logs) |
-| Review | `round-review`, plus `security-and-hardening` when the chunk takes input or touches data |
+| Review | `round-review`, plus `secure-code` (and `security-and-hardening`) when the chunk takes input or touches data |
 | Deploy | `shipping-and-launch` |
 
 ## Roles

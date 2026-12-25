@@ -26,9 +26,9 @@ Update: `git -C ~/claude-skills pull` - links follow automatically.
 
 ## Start a project
 
-1. Open Claude Code in the project and say "ทำต่อ" / "continue" (or `/lean-orchestrator`).
+1. Open Claude Code in the project and type `/jonro` (installed as a plugin: `/jonro-skills:jonro`). It is the only command you need: it reads where the project is and calls the other skills itself. `/jonro <what you want>` starts on that.
 2. With no state file yet, the hub copies [templates/](templates/) into the project with you: `STATE.md` (queue), `REVIEW.md`, and a loop/approval snippet for `AGENTS.md` / `CLAUDE.md`.
-3. Put the first chunks in the queue. From then on: "continue" runs the next chunk; `/clear` + "continue" every 2-3 chunks.
+3. Put the first chunks in the queue. From then on: `/jonro` runs the next chunk; `/clear` + `/jonro` every 2-3 chunks.
 
 ## Layout
 
@@ -46,6 +46,14 @@ scripts/          link-skills.sh / link-skills.ps1
 
 Whenever a skill in this repo changes, update [docs/overview.html](docs/overview.html) (what the skills do, how the pieces fit, known problems, last-updated date) in the same commit.
 
+This repo is public, so no project, company, team or person is named in it. `scripts/check-repo.mjs` checks that on every commit (files and commit message), and that every skill is registered. Turn it on once per clone:
+
+```sh
+git config core.hooksPath scripts/hooks
+```
+
+It reads the names to refuse from `~/.claude/private-names.txt` (one per line), which stays on your machine.
+
 ## License
 
 [MIT](LICENSE). Parts are adapted from other MIT-licensed skills, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
@@ -53,6 +61,7 @@ Whenever a skill in this repo changes, update [docs/overview.html](docs/overview
 ## Reference
 
 ### productivity
+- **[jonro](skills/productivity/jonro/SKILL.md)** - start here. One command that runs the whole loop and picks the right skill for each step.
 - **[lean-orchestrator](skills/productivity/lean-orchestrator/SKILL.md)** - the hub. Roles by model, state in a file, map + tickets for big work (from wayfinder), summary when workers finish, the development loop and inverted trust pyramid, which skill each step hands work to.
 - **[loop-retro](skills/productivity/loop-retro/SKILL.md)** - after each loop: where tokens and time went, the 1-3 biggest wastes, a concrete change to a check, brief or skill, recorded in RETROS.md.
 - **[engineering-principles](skills/productivity/engineering-principles/SKILL.md)** - five working principles (fix root causes, laziest change, model the domain, attack the premise, boundary discipline), distilled from poteto-mode.
@@ -60,6 +69,7 @@ Whenever a skill in this repo changes, update [docs/overview.html](docs/overview
 
 ### engineering
 - **[round-review](skills/engineering/round-review/SKILL.md)** - independent read-only review of a finished chunk: three passes, severity, how each finding was confirmed.
+- **[secure-code](skills/engineering/secure-code/SKILL.md)** - OWASP Top 10 (2025) rules for writing and reviewing code, and keeping private data and names out of public files.
 - **[legacy-rewrite](skills/engineering/legacy-rewrite/SKILL.md)** - rewrite old code without silently dropping features: checklist first, "differs from before" table, old data still readable.
 
 ### Skills the hub calls when installed (not in this repo)
