@@ -9,7 +9,7 @@ The skills improve only if each loop feeds back into them. Keep the retro small:
 
 ## When
 
-- After every merge in `lean-orchestrator` (step 6), before starting the next chunk
+- After every merge in `lean-orchestrator` (its step 7), before starting the next chunk
 - Immediately when the same mistake happens twice, or one step clearly cost far more than it should
 
 ## Measure (from what you already have - don't re-read files)

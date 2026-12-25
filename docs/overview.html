@@ -23,7 +23,7 @@
 </head>
 <body>
 <h1>jonro-skills</h1>
-<p class="meta">Last updated: 2026-12-23 &middot; แก้ skill ไหนใน repo นี้ ต้องแก้หน้านี้ใน commit เดียวกัน</p>
+<p class="meta">Last updated: 2026-12-25 &middot; แก้ skill ไหนใน repo นี้ ต้องแก้หน้านี้ใน commit เดียวกัน</p>
 <p>ชุด skill สำหรับ Claude Code ที่ทำให้งานยาว ๆ ประหยัด token: session หลัก (head) เป็นแค่ผู้คุมงาน, worker (Sonnet) ทำงานทีละ chunk ให้จบ, reviewer เป็น agent ใหม่ที่ไม่ได้เขียนโค้ด, สถานะเก็บในไฟล์ (STATE / MAP / tickets) ไม่ใช่ในแชท และมี retro หลังทุกรอบเพื่อปรับ skill กลับมา</p>
 
 <h2>1. แต่ละ skill ทำอะไร</h2>
@@ -71,8 +71,9 @@
 <tr class="open"><td>Worker เกินเพดาน token (เคยเกิน 3 ครั้ง, 7 ใน 9 ครั้งชน alarm)</td><td><code>token-watch.mjs</code>, head เป็นคนแบ่ง chunk, brief ส่วน docs แยกต่างหาก</td><td>ยังเฝ้าดู - เกณฑ์: ไม่มี worker เกิน limit ในรอบถัดไป</td></tr>
 <tr class="open"><td>Head คุยและรอแทนที่จะส่งงานที่ไม่ติด blocker (2026-12-22)</td><td>กฎ "Keep workers busy" + สรุปเมื่อ worker จบ</td><td>ยังเฝ้าดู - ต้องยืนยันในรอบจริงถัดไป</td></tr>
 <tr class="open"><td>Owner หาจุดไม่ตรงกับ mockup ที่ head ไม่ได้รายงานก่อน (score 20/100, 10/100)</td><td>Design gate, ตรวจทุก state เทียบ mockup ข้างกัน, ห้ามตัดสิ่งที่ mockup แสดงโดยไม่ถาม</td><td>ยังเฝ้าดู</td></tr>
-<tr class="open"><td>ticket/priority/Log เป็นระบบใหม่ (2026-12-23) - ยังไม่เคยใช้จริงครบรอบ</td><td>เพิ่มใน lean-orchestrator</td><td>ใช้จริง 1 รอบ (OneBackup 23 ธ.ค.): worker เขียน Log เองได้; reviewer อ่านอย่างเดียวเขียนไม่ได้ จึงให้ head เขียนแทน (แก้กฎแล้ว); ดูอีก 2 รอบ</td></tr>
-<tr class="open"><td>Head ถาม "ทำเลยไหม" กับงานที่ยกให้คนอื่นแล้ว โดยไม่บอกว่าเป็นของใคร (OneBackup 006 Part A ของทีม, 2026-12-23) - ทำซ้อนและ push ไปแล้ว</td><td>กฎ "Name the assignee before asking" ใน lean-orchestrator: งานของคนอื่นไม่ใช่ frontier, ถามต้องบอกเจ้าของงาน, "ทำเลย" ที่ไม่ได้ระบุเจ้าของไม่นับเป็นอนุมัติ</td><td>ยังเฝ้าดู</td></tr>
+<tr class="open"><td>ticket/priority/Log เป็นระบบใหม่ (2026-12-23) - ยังไม่เคยใช้จริงครบรอบ</td><td>เพิ่มใน lean-orchestrator</td><td>ใช้จริง 1 รอบ (23 ธ.ค.): worker เขียน Log เองได้; reviewer อ่านอย่างเดียวเขียนไม่ได้ จึงให้ head เขียนแทน (แก้กฎแล้ว); ดูอีก 2 รอบ</td></tr>
+<tr class="open"><td>Head ถาม "ทำเลยไหม" กับงานที่ยกให้คนอื่นแล้ว โดยไม่บอกว่าเป็นของใคร (งานของทีมอื่น, 2026-12-23) - ทำซ้อนและ push ไปแล้ว</td><td>กฎ "Name the assignee before asking" ใน lean-orchestrator: งานของคนอื่นไม่ใช่ frontier, ถามต้องบอกเจ้าของงาน, "ทำเลย" ที่ไม่ได้ระบุเจ้าของไม่นับเป็นอนุมัติ</td><td>ยังเฝ้าดู</td></tr>
+<tr class="open"><td>เทียบกับโปรแกรมอ้างอิงจากข้อความในคู่มืออย่างเดียว ทำให้สรุปผิด 2 ครั้ง (2026-12-25)</td><td>Design gate: ต้องดูภาพหน้าจอจริงก่อนวาดหรือบอกว่าต่าง และบอกว่าอ้างจากภาพไหน</td><td>ยังเฝ้าดู</td></tr>
 <tr><td>Hook "check before stop" พ่น error ซ้ำเข้า context ของ head</td><td>marker <code>.worker-active</code>, templates/rules-snippet.md</td><td>แก้แล้ว (ขึ้นกับโปรเจกต์ที่ตั้ง hook)</td></tr>
 <tr><td>Reviewer ใช้ rules เก่า, rewrite ทำฟีเจอร์หาย, fixer เกิน scope</td><td>round-review อ่าน rules จากดิสก์, legacy-rewrite, "Fixer scope"</td><td>แก้แล้ว</td></tr>
 </table>
@@ -83,5 +84,17 @@
 <li>เปิด Claude Code ในโปรเจกต์ แล้วพูด "ทำต่อ" - ถ้ายังไม่มี STATE.md จะคัดลอกจาก <code>templates/</code></li>
 <li>งานใหญ่: head ทำ MAP + tickets (ใส่ priority); งานเล็ก: ticket สั้น ๆ</li>
 </ol>
+
+<h2>5. แนะนำให้ปรับ (หลังปิดเวอร์ชันของโปรเจกต์ที่กำลังทำ)</h2>
+<table>
+<tr><th>เรื่อง</th><th>ทำไม</th></tr>
+<tr><td>แยก <code>lean-orchestrator</code> เป็นไฟล์หลักสั้น ๆ กับไฟล์อ้างอิง (map/tickets, design gate, token budget)</td><td>ไฟล์เดียวยาวราว 20 KB และถูกโหลดทั้งไฟล์ทุกครั้งที่เรียกใช้ แม้ใช้แค่บางส่วน</td></tr>
+<tr><td>เพิ่มโหมด "owner builds and commits" ใน skill และ templates</td><td>loop ปัจจุบันให้ worker รันเทสและ commit เอง โปรเจกต์ที่ห้ามต้องเขียนกฎทับเองทุกครั้ง</td></tr>
+<tr><td>ปรับเพดานของ reviewer ตามขนาดงาน</td><td>skill ให้ 100k แต่บางโปรเจกต์กำหนด 30k และรอบล่าสุดใช้จริงราว 76k</td></tr>
+<tr><td>script ตรวจว่า plugin.json, README และ overview มี skill ครบทุกตัว</td><td>รอบนี้ plugin.json ขาดไป 2 ตัวโดยไม่มีใครเห็น</td></tr>
+</table>
+
+<h2>6. License</h2>
+<p>MIT ดู <code>LICENSE</code>. ส่วนที่ดัดแปลงจาก mattpocock/skills และ pstack (MIT ทั้งคู่) อยู่ใน <code>THIRD-PARTY-NOTICES.md</code></p>
 </body>
 </html>

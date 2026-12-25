@@ -46,6 +46,10 @@ scripts/          link-skills.sh / link-skills.ps1
 
 Whenever a skill in this repo changes, update [docs/overview.html](docs/overview.html) (what the skills do, how the pieces fit, known problems, last-updated date) in the same commit.
 
+## License
+
+[MIT](LICENSE). Parts are adapted from other MIT-licensed skills, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Reference
 
 ### productivity

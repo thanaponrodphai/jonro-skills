@@ -1,12 +1,15 @@
 {
   "name": "jonro-skills",
   "description": "Token-lean project loop (lean-orchestrator), loop retros, independent review and legacy rewrites",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "thanaponrodphai" },
   "skills": [
+    "./skills/engineering/legacy-rewrite",
+    "./skills/engineering/round-review",
+    "./skills/productivity/engineering-principles",
     "./skills/productivity/lean-orchestrator",
     "./skills/productivity/loop-retro",
-    "./skills/engineering/round-review",
-    "./skills/engineering/legacy-rewrite"
-  ]
+    "./skills/productivity/token-analyst"
+  ],
+  "license": "MIT"
 }
